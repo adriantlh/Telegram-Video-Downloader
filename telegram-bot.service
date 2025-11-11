@@ -1,0 +1,15 @@
+[Unit]
+Description=Telegram YouTube Video Downloader Bot
+After=network.target
+
+[Service]
+Type=simple
+User=pi
+WorkingDirectory=/home/pi/Telegram-Video-Downloader
+Environment="PATH=/home/pi/Telegram-Video-Downloader/venv/bin"
+ExecStart=/home/pi/Telegram-Video-Downloader/venv/bin/python main.py
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target
